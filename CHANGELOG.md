@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.29.1] - 2026-11-28
+
+### Fixed
+
+- **Alarm Center and banner card now load the new version after an update.** On recent Home Assistant versions, registering the Lovelace card resources failed at startup (`TypeError: argument of type 'LovelaceData' is not a container or iterable`), so the cache-busting `?v=` on the resource URLs never changed and browsers kept serving an old bundle — e.g. the shelve dialog still stopped at 30 days after 0.29.0. Resources are now found on HA's `LovelaceData` object (the old dict form still works), and stale `?v=` entries are replaced on startup.
+
 ## [0.29.0] - 2026-11-28
 
 ### Changed

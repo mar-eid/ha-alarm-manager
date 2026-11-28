@@ -152,15 +152,34 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     return unload_ok
 
 
+def _get_lovelace_resources(hass: HomeAssistant) -> ResourceStorageCollection | None:
+    """Return Lovelace's storage-mode resource collection, or None if unavailable.
+
+    Home Assistant stores a ``LovelaceData`` dataclass in ``hass.data["lovelace"]``
+    (older versions used a plain dict). In YAML resource mode the collection is
+    read-only and has no ``async_create_item``, so it is treated as unavailable.
+    """
+    lovelace_data = hass.data.get("lovelace")
+    if lovelace_data is None:
+        return None
+    if isinstance(lovelace_data, dict):
+        resources = lovelace_data.get("resources")
+    else:
+        resources = getattr(lovelace_data, "resources", None)
+    if resources is None or not hasattr(resources, "async_create_item"):
+        return None
+    return resources  # type: ignore[no-any-return]
+
+
 async def _async_register_card_resources(hass: HomeAssistant) -> None:
     """Register card JS files as Lovelace resources with cache busting."""
     try:
-        lovelace_data = hass.data.get("lovelace")
-        if not lovelace_data:
+        if hass.data.get("lovelace") is None:
             _LOGGER.warning("Lovelace data not available, skipping card registration")
             return
 
-        if "resources" not in lovelace_data:
+        resources = _get_lovelace_resources(hass)
+        if resources is None:
             _LOGGER.warning(
                 "Lovelace resources not available (YAML mode?). Add card resources manually: %s and %s",
                 OVERVIEW_URL,
@@ -174,7 +193,6 @@ async def _async_register_card_resources(hass: HomeAssistant) -> None:
         integration = await async_get_integration(hass, DOMAIN)
         version = str(integration.version or "0")
 
-        resources: ResourceStorageCollection = lovelace_data["resources"]
         if not resources.loaded:
             await resources.async_load()
 
@@ -206,11 +224,10 @@ async def _async_register_card_resources(hass: HomeAssistant) -> None:
 async def _async_remove_card_resources(hass: HomeAssistant) -> None:
     """Remove card Lovelace resources on unload."""
     try:
-        lovelace_data = hass.data.get("lovelace")
-        if not lovelace_data or "resources" not in lovelace_data:
+        resources = _get_lovelace_resources(hass)
+        if resources is None:
             return
 
-        resources: ResourceStorageCollection = lovelace_data["resources"]
         if not resources.loaded:
             await resources.async_load()
 
