@@ -1014,7 +1014,7 @@ function gt(t,e){return(e,i,a)=>((t,e,i)=>(i.configurable=!0,i.enumerable=!0,Ref
       <scada-dialog .open=${this.open&&!!this.alarm} heading=${t?.name??""} @dialog-closed=${this._close}>
         ${t?this._renderBody(t):Z} ${t?this._renderFooter(t):Z}
       </scada-dialog>
-    `}};t([mt({attribute:!1})],Ce.prototype,"hass",void 0),t([mt({attribute:!1})],Ce.prototype,"alarm",void 0),t([mt({attribute:!1})],Ce.prototype,"channels",void 0),t([mt({type:Boolean})],Ce.prototype,"open",void 0),Ce=t([ct("alarm-detail-dialog")],Ce);const Se=[15,30,60,240,480,1440,2880,7200,20160,43200],He=[5,10,15,20,30,45,60,90,120,180,240,360,480,720,1440,2160,2880,4320,7200,10080,14400,20160,30240,43200];let Ee=class extends lt{constructor(){super(...arguments),this.open=!1,this.alarmId="",this.alarmName="",this._minutes=15}static{this.styles=[_t,n`
+    `}};t([mt({attribute:!1})],Ce.prototype,"hass",void 0),t([mt({attribute:!1})],Ce.prototype,"alarm",void 0),t([mt({attribute:!1})],Ce.prototype,"channels",void 0),t([mt({type:Boolean})],Ce.prototype,"open",void 0),Ce=t([ct("alarm-detail-dialog")],Ce);const Se=[15,30,60,240,480,1440,2880,7200,20160,43200,129600,259200,525600],He=[5,10,15,20,30,45,60,90,120,180,240,360,480,720,1440,2160,2880,4320,7200,10080,14400,20160,30240,43200,86400,129600,172800,259200,388800,525600];let Ee=class extends lt{constructor(){super(...arguments),this.open=!1,this.alarmId="",this.alarmName="",this._minutes=15}static{this.styles=[_t,n`
       p {
         margin: 0 0 16px;
         font-size: 14px;

@@ -41,7 +41,7 @@ A SCADA-inspired alarm system for Home Assistant. Define alarm rules on any enti
 | **KPI strip** | Clickable severity tiles, severity bar, unacked/shelved counts with priority filtering |
 | **Alarm tile cards** | Visual card layout with severity accent, live value, time-ago, inline ACK/shelve |
 | **Monitoring card** | Compact card with severity bar, counts, ACK/shelve buttons |
-| **Shelve dialog** | Modal with preset durations (15m/30m/1h/4h/8h) and fine slider -- replaces prompt |
+| **Shelve dialog** | Modal with preset durations from 15 min up to 1 year, plus a fine slider |
 | **Notification targets** | Chip-based multi-select picker with dropdown for channel targets |
 | **HA-native selectors** | Entity picker, area picker in create/edit forms |
 | **Column filtering** | Filter tables by priority, name, state, entity, channel |

@@ -14,6 +14,7 @@ from homeassistant.loader import async_get_integration
 from .const import (
     DOMAIN,
     EVENT_ALARM_STATE_CHANGED,
+    MAX_SHELVE_DURATION,
     NOISE_DEFAULT_HOURS,
     AlarmEventType,
     AlarmPriority,
@@ -381,7 +382,7 @@ async def ws_alarm_acknowledge_all(
     {
         vol.Required("type"): "scada_alarm_manager/alarm/shelve",
         vol.Required("alarm_id"): str,
-        vol.Required("duration"): vol.All(vol.Coerce(int), vol.Range(min=1)),
+        vol.Required("duration"): vol.All(vol.Coerce(int), vol.Range(min=1, max=MAX_SHELVE_DURATION)),
     }
 )
 @websocket_api.async_response

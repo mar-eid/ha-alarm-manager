@@ -13,6 +13,7 @@ from .const import (
     DEFAULT_SCAN_INTERVAL,
     DEFAULT_SHELVE_DURATION,
     DOMAIN,
+    MAX_SHELVE_DURATION,
 )
 
 if TYPE_CHECKING:
@@ -69,7 +70,7 @@ class ScadaAlarmManagerOptionsFlow(OptionsFlow):
                             "default_shelve_duration",
                             DEFAULT_SHELVE_DURATION,
                         ),
-                    ): vol.All(vol.Coerce(int), vol.Range(min=1, max=10080)),
+                    ): vol.All(vol.Coerce(int), vol.Range(min=1, max=MAX_SHELVE_DURATION)),
                     vol.Optional(
                         "history_retention_days",
                         default=options.get(

@@ -61,6 +61,7 @@ DEFAULT_REPEAT_INTERVAL = 300  # 5 minutes
 DEFAULT_ESCALATION_DELAY = 900  # 15 minutes
 DEFAULT_HISTORY_RETENTION_DAYS = 90
 DEFAULT_SHELVE_DURATION = 15  # minutes
+MAX_SHELVE_DURATION = 525600  # minutes (365 days)
 DEFAULT_SCAN_INTERVAL = 30  # seconds for periodic checks
 
 # Alarm noise analysis thresholds (ISA-18.2 / EEMUA 191 defaults)

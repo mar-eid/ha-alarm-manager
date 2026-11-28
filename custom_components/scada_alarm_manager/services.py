@@ -10,7 +10,7 @@ import voluptuous as vol
 from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse
 from homeassistant.helpers import config_validation as cv
 
-from .const import DOMAIN, AlarmEventType, AlarmPriority, TriggerType
+from .const import DOMAIN, MAX_SHELVE_DURATION, AlarmEventType, AlarmPriority, TriggerType
 from .models import AlarmChannel, AlarmDefinition
 
 if TYPE_CHECKING:
@@ -57,7 +57,7 @@ SCHEMA_ACKNOWLEDGE_ALL = vol.Schema(
 SCHEMA_SHELVE = vol.Schema(
     {
         vol.Required("alarm_id"): cv.string,
-        vol.Required("duration"): vol.All(vol.Coerce(int), vol.Range(min=1, max=10080)),
+        vol.Required("duration"): vol.All(vol.Coerce(int), vol.Range(min=1, max=MAX_SHELVE_DURATION)),
     }
 )
 

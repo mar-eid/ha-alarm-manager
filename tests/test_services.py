@@ -100,7 +100,10 @@ class TestSchemaValidation:
             SCHEMA_SHELVE({"alarm_id": "test", "duration": 0})
 
         with pytest.raises(vol.MultipleInvalid):
-            SCHEMA_SHELVE({"alarm_id": "test", "duration": 10081})
+            SCHEMA_SHELVE({"alarm_id": "test", "duration": 525601})
+
+        result = SCHEMA_SHELVE({"alarm_id": "test", "duration": 525600})
+        assert result["duration"] == 525600
 
         result = SCHEMA_SHELVE({"alarm_id": "test", "duration": 60})
         assert result["duration"] == 60

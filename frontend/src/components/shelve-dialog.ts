@@ -10,12 +10,12 @@ import { formatDuration } from "../utils/format";
 import "./scada-dialog";
 
 const DEFAULT_MINUTES = 15;
-const PRESETS = [15, 30, 60, 240, 480, 1440, 2880, 7200, 20160, 43200];
+const PRESETS = [15, 30, 60, 240, 480, 1440, 2880, 7200, 20160, 43200, 129600, 259200, 525600];
 /** Slider stops (minutes). Roughly logarithmic and covering every preset, so the
- *  slider position always matches the selected duration from 5 min up to 30 days. */
+ *  slider position always matches the selected duration from 5 min up to 1 year (the backend maximum). */
 const STEPS = [
   5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 360, 480, 720, 1440, 2160, 2880, 4320, 7200, 10080, 14400, 20160,
-  30240, 43200,
+  30240, 43200, 86400, 129600, 172800, 259200, 388800, 525600,
 ];
 
 @customElement("shelve-dialog")

@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.29.0] - 2026-11-28
+
+### Changed
+
+- **Alarms can be shelved for up to 1 year.** The maximum shelve duration is now 525600 minutes (365 days) everywhere: the Alarm Center shelve dialog, the `scada_alarm_manager.shelve` service (previously 7 days), the WebSocket command (previously unlimited) and the default shelve duration option (previously 7 days).
+  - The shelve dialog adds 90 d, 180 d and 1 year presets, and the slider now reaches 1 year.
+  - The service's duration field is a number box instead of a slider.
+
 ## [0.28.0] - 2026-10-24
 
 ### Changed
